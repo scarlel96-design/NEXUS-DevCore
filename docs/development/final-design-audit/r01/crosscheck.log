@@ -1,0 +1,34 @@
+D015 reconstructed []
+1 PASS parsed
+2 PASS unique
+3 PASS assignment
+4 PASS order
+5 PASS partitions
+6 PASS mandatory
+7 PASS planned
+8 PASS held
+9 PASS missing
+10 PASS duplicate
+11 PASS phase
+12 PASS unknown edge
+13 PASS cycle
+14 PASS future
+15 PASS mandatory moved
+16 PASS task permission
+17 PASS gate permission
+18 PASS double membership
+D016 reconstructed
+19 PASS SRS unique
+20 PASS trace
+21 PASS tasks
+22 PASS WBS coverage
+23 PASS edges
+24 PASS DAG
+25 PASS gates
+26 PASS tasks planned
+27 PASS 15 prior designs 47e78af8bf6db97dfa265d3558e96bcb1ac696ae
+28 PASS optional predecessor P6-04>P7-01
+reconstructed 28 grade counts 105 19 7
+OBS [["PASS",true,100]] 100 100
+OBS [["PASS",false,100]] 100 null
+OBS [["PASS",true,100],["CANCELLED",true,50]] null 150
