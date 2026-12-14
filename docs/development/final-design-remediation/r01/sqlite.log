@@ -1,0 +1,36 @@
+Python 3.14.7 SQLite 3.50.4
+source 2025-07-30 19:33:53 4d8adfb30e03f9cf27f800a2c1ba3c48fb4ca1b08b0f5ed59a4d5ecbf45e20a3 journal delete
+before actual 0 expected 0
+expiration actual 0 expected 0
+approval_id actual 0 expected 0
+authenticated_subject actual 0 expected 0
+operation actual 0 expected 0
+project_id actual 0 expected 0
+workspace_id actual 0 expected 0
+target_digest actual 0 expected 0
+policy_revision actual 0 expected 0
+subject impersonation actual 0 expected 0
+old generation actual 0 expected 0
+unknown authority actual 0 expected 0
+missing generation actual 0 expected 0
+policy refusal actual 0 expected 0
+rollback after audit failure actual ('UNUSED', None) expected ('UNUSED', None)
+inclusive start actual 1 expected 1
+reuse actual 0 expected 0
+one committed intent actual 1 expected 1
+fk actual [] expected []
+two independent connections actual [0, 1] expected [0, 1]
+race intents actual 1 expected 1
+source consume actual 1 expected 1
+consume stale backup actual UNUSED expected UNUSED
+consume untrusted actual 0 expected 0
+consume rotated actual 0 expected 0
+consume revoked restore actual 0 expected 0
+consume restored intents actual 0 expected 0
+revoked actual 0 expected 0
+revoke stale backup actual UNUSED expected UNUSED
+revoke untrusted actual 0 expected 0
+revoke rotated actual 0 expected 0
+revoke revoked restore actual 0 expected 0
+revoke restored intents actual 0 expected 0
+SQLite PASS 33

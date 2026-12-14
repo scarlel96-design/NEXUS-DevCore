@@ -22,32 +22,29 @@ function referenceSuite(){
  test("AVE uncertainty escalation",plan({...q,unknown:true})==="STRICT");
  test("AVE release floor",plan({...q,release:true})==="RELEASE");
  test("AVE invalid policy blocked",plan({...q,floor:"bad"})==="BLOCKED");
- function verdict(p,records){
-  if(!p.trusted||!p.protected||!p.scopeAllowed||!p.required.length||new Set(p.required).size!==p.required.length)return "BLOCKED";
-  if(new Set(records.map(r=>r.id)).size!==records.length)return "BLOCKED";
-  let pass=0,stale=0,blocked=0,fail=0;
-  for(const id of p.required){
-   const r=records.find(r=>r.id===id);if(!r)continue;
-   if(!r.trusted||!r.artifact||!r.complete){blocked++;continue}
-   if(r.snapshot!==p.snapshot||r.policy!==p.policy||r.plan!==p.id){stale++;continue}
-   if(r.state==="BLOCKED"||r.state==="TIMEOUT"||r.state==="CANCELLED"){blocked++;continue}
-   if(r.state==="FAIL"){fail++;continue}
-   if(r.state==="PASS"&&r.exit===0&&r.collected>=r.minimum&&r.minimum>0&&r.skippedRequired===0&&r.failed===0){pass++;continue}
-   if(r.state==="PASS"){blocked++;continue}
-  }
-  if(fail)return "FAIL";if(blocked)return "BLOCKED";if(stale)return "STALE";
-  if(pass===p.required.length)return "PASS";return pass?"PARTIAL":"NOT_RUN";
- }
- const p={id:"v1",trusted:true,protected:true,scopeAllowed:true,required:["a","b"],snapshot:"s",policy:"p"};
- const a={id:"a",trusted:true,artifact:true,complete:true,snapshot:"s",policy:"p",plan:"v1",state:"PASS",exit:0,collected:2,minimum:2,skippedRequired:0,failed:0}, b={...a,id:"b"};
+ const {digest,verdict:judge}=require('../../development/final-design-remediation/r01/verification.cjs');
+ const rule={config_digest:'cfg',minimum:2,case_ids:['one','two']};
+ const p={plan_id:'v1',plan_revision:'1',trusted:true,protected:true,scopeAllowed:true,
+   requirement_ids:['VER-005'],required_check_ids:['a','b'],input_snapshot_digest:'s',
+   policy_revision:'p',protected_oracle_digest:'o',tool_identity:'tool',environment_digest:'env',
+   expected_result_contract:{a:rule,b:rule}};
+ const pin=digest(p);
+ p.plan_digest=pin;
+ const verdict=(plan,rows)=>judge(plan,rows,pin);
+ const a={check_id:'a',evidence_id:'ea',artifact_digest:'hash-a',trusted:true,independent:true,
+   artifact:true,complete:true,current:true,executed:true,plan_id:'v1',plan_revision:'1',
+   plan_digest:pin,input_snapshot_digest:'s',policy_revision:'p',protected_oracle_digest:'o',
+   tool_identity:'tool',environment_digest:'env',config_digest:'cfg',case_ids:['one','two'],
+   state:'PASS',exit:0,collected:2,minimum:2,skippedRequired:0,failed:0};
+ const b={...a,check_id:'b',evidence_id:'eb',artifact_digest:'hash-b'};
  test("VER all mandatory passed",verdict(p,[a,b])==="PASS");
  test("VER no results not run",verdict(p,[])==="NOT_RUN");
  test("VER missing mandatory partial",verdict(p,[a])==="PARTIAL");
  test("VER current failure",verdict(p,[a,{...b,state:"FAIL",exit:1}])==="FAIL");
  test("VER timeout blocked",verdict(p,[a,{...b,state:"TIMEOUT"}])==="BLOCKED");
- test("VER stale input",verdict(p,[a,{...b,snapshot:"old"}])==="STALE");
- test("VER stale policy",verdict(p,[a,{...b,policy:"old"}])==="STALE");
- test("VER wrong plan",verdict(p,[a,{...b,plan:"other"}])==="STALE");
+ test("VER stale input",verdict(p,[a,{...b,input_snapshot_digest:"old"}])==="STALE");
+ test("VER stale policy",verdict(p,[a,{...b,policy_revision:"old"}])==="STALE");
+ test("VER wrong plan",verdict(p,[a,{...b,plan_id:"other"}])==="STALE");
  test("VER self report blocked",verdict(p,[a,{...b,trusted:false}])==="BLOCKED");
  test("VER missing artifact blocked",verdict(p,[a,{...b,artifact:false}])==="BLOCKED");
  test("VER incomplete evidence blocked",verdict(p,[a,{...b,complete:false}])==="BLOCKED");
@@ -56,10 +53,10 @@ function referenceSuite(){
  test("VER contradictory failures blocked",verdict(p,[a,{...b,failed:1}])==="BLOCKED");
  test("VER nonzero exit cannot pass",verdict(p,[a,{...b,exit:1}])==="BLOCKED");
  test("VER modified verifier blocked",verdict({...p,protected:false},[a,b])==="BLOCKED");
- test("VER empty plan blocked",verdict({...p,required:[]},[])==="BLOCKED");
+ test("VER empty plan blocked",verdict({...p,required_check_ids:[]},[])==="BLOCKED");
  test("VER duplicate evidence blocked",verdict(p,[a,a,b])==="BLOCKED");
  test("VER unauthorized scope blocked",verdict({...p,scopeAllowed:false},[a,b])==="BLOCKED");
- test("VER stale failure not current failure",verdict(p,[a,{...b,state:"FAIL",snapshot:"old"}])==="STALE");
+ test("VER stale failure not current failure",verdict(p,[a,{...b,state:"FAIL",input_snapshot_digest:"old"}])==="STALE");
  function cache(e,c){return e.complete&&c.complete&&e.available&&e.trusted&&e.verdict==="PASS"&&["scope","inputs","tool","env","policy","plan","oracle"].every(k=>typeof e[k]==="string"&&e[k]===c[k])?"CANDIDATE":"MISS"}
  const e={complete:true,available:true,trusted:true,verdict:"PASS",scope:"w",inputs:"i",tool:"t",env:"e",policy:"p",plan:"v",oracle:"o"};
  test("EAVC match candidate only",cache(e,e)==="CANDIDATE");

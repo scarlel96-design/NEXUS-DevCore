@@ -13,7 +13,43 @@ CREATE TABLE evidence (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL,
 CREATE TABLE verdict (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL, snapshot_id TEXT NOT NULL, policy_digest TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('PASS','PARTIAL','FAIL','BLOCKED','NOT_RUN','STALE')), FOREIGN KEY(workspace_id,snapshot_id) REFERENCES snapshot(workspace_id,id), UNIQUE(workspace_id,id));
 CREATE TABLE verdict_evidence (workspace_id TEXT NOT NULL, verdict_id TEXT NOT NULL, evidence_id TEXT NOT NULL, PRIMARY KEY(workspace_id,verdict_id,evidence_id), FOREIGN KEY(workspace_id,verdict_id) REFERENCES verdict(workspace_id,id), FOREIGN KEY(workspace_id,evidence_id) REFERENCES evidence(workspace_id,id));
 CREATE TABLE memory (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL REFERENCES workspace(id), kind TEXT NOT NULL, body TEXT NOT NULL, source_ref TEXT NOT NULL, evidence_id TEXT, fact_status TEXT NOT NULL CHECK(fact_status IN ('ASSERTED','OBSERVED','VERIFIED','HYPOTHESIS','REJECTED')), freshness TEXT NOT NULL CHECK(freshness IN ('CURRENT','STALE','UNKNOWN')), FOREIGN KEY(workspace_id,evidence_id) REFERENCES evidence(workspace_id,id), CHECK(fact_status<>'VERIFIED' OR evidence_id IS NOT NULL));
-CREATE TABLE approval (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL REFERENCES workspace(id), subject_ref TEXT NOT NULL, scope_digest TEXT NOT NULL, policy_digest TEXT NOT NULL, expires_at INTEGER NOT NULL, consumed_at INTEGER, revoked_at INTEGER);
+-- Candidate DDL for new disposable databases only.
+CREATE UNIQUE INDEX workspace_project ON workspace(project_id,id);
+CREATE TABLE approval (
+  approval_id TEXT PRIMARY KEY NOT NULL,
+  authenticated_subject TEXT NOT NULL, operation TEXT NOT NULL,
+  project_id TEXT NOT NULL, workspace_id TEXT NOT NULL,
+  target_digest TEXT NOT NULL, policy_revision TEXT NOT NULL,
+  generation TEXT NOT NULL, issued_at INTEGER NOT NULL,
+  not_before INTEGER NOT NULL, expires_at INTEGER NOT NULL,
+  consumed_at INTEGER, revoked_at INTEGER,
+  approval_state TEXT GENERATED ALWAYS AS
+    (CASE WHEN revoked_at IS NOT NULL THEN 'REVOKED'
+          WHEN consumed_at IS NOT NULL THEN 'CONSUMED' ELSE 'UNUSED' END) VIRTUAL,
+  FOREIGN KEY(project_id,workspace_id) REFERENCES workspace(project_id,id),
+  CHECK (issued_at <= not_before AND not_before < expires_at),
+  CHECK (consumed_at IS NULL OR (consumed_at >= not_before AND consumed_at < expires_at)),
+  CHECK (revoked_at IS NULL OR revoked_at >= issued_at),
+  CHECK (length(trim(generation)) > 0)
+) STRICT;
+
+-- JSON payload includes exact case IDs, configuration and protected minima.
+CREATE TABLE verification_plan (
+  workspace_id TEXT NOT NULL REFERENCES workspace(id),
+  plan_id TEXT NOT NULL, plan_revision TEXT NOT NULL, plan_digest TEXT NOT NULL,
+  requirement_ids TEXT NOT NULL, required_check_ids TEXT NOT NULL,
+  protected_oracle_digest TEXT NOT NULL, input_snapshot_digest TEXT NOT NULL,
+  tool_identity TEXT NOT NULL, environment_digest TEXT NOT NULL,
+  policy_revision TEXT NOT NULL, expected_result_contract TEXT NOT NULL,
+  PRIMARY KEY(workspace_id,plan_id,plan_revision),
+  UNIQUE(workspace_id,plan_digest)
+) STRICT;
+CREATE TABLE verification_binding (
+  workspace_id TEXT NOT NULL, verdict_id TEXT NOT NULL, plan_digest TEXT NOT NULL,
+  PRIMARY KEY(workspace_id,verdict_id),
+  FOREIGN KEY(workspace_id,verdict_id) REFERENCES verdict(workspace_id,id),
+  FOREIGN KEY(workspace_id,plan_digest) REFERENCES verification_plan(workspace_id,plan_digest)
+) STRICT;
 CREATE TABLE usage_event (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL REFERENCES workspace(id), metric TEXT NOT NULL, unit TEXT NOT NULL, value REAL, measurement TEXT NOT NULL CHECK(measurement IN ('MEASURED','REPORTED','ESTIMATED','UNKNOWN')), CHECK((measurement='UNKNOWN' AND value IS NULL) OR (measurement<>'UNKNOWN' AND value IS NOT NULL AND value>=0)));
 CREATE TABLE audit_event (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL REFERENCES workspace(id), action TEXT NOT NULL, outcome TEXT NOT NULL, occurred_at INTEGER NOT NULL);
 CREATE TABLE outbox (id TEXT PRIMARY KEY NOT NULL, workspace_id TEXT NOT NULL REFERENCES workspace(id), event_type TEXT NOT NULL, aggregate_id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>=0), dispatched_at INTEGER);

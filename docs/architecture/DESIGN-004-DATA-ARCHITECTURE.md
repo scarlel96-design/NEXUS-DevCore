@@ -3,6 +3,7 @@
 - 버전: 0.1.0
 - 기준일: 2026-12-14
 - 상태: DRAFT / 승인 대기
+- [정정 후보 R01](../development/final-design-remediation/r01/VERIFICATION-PLAN-CONTRACT.md): 검증 계획은 verification_plan에 저장한다. verification_binding이 없는 판정은 과거 주장으로만 읽는다. 외부 고정값과 실제 증거를 재검사한 결과만 수용한다. 일회 승인에는 [승인 상태 계약](../development/final-design-remediation/r01/APPROVAL-LIFECYCLE-CONTRACT.md)을 적용한다. state.sql은 새 임시 DB용이다.
 - 기준 커밋: 87b75adbd1c1e1125fe17aa765642f7f354f9aad
 - 선행: [SRS](../requirements/DESIGN-002-SRS.md), [SAD](DESIGN-003-SAD.md), [요구사항 추적표](DESIGN-003-TRACEABILITY.md), [Phase 0](../development/PHASE-0-VALIDATION.md).
 - 범위: IF-02/05/07/08/09/10/11/12의 데이터 계약, 상태·색인·캐시 분리, 무효화·복구 설계.

@@ -3,14 +3,7 @@ function referenceSuite(){
  const tests=[];function test(n,ok){if(!ok)throw Error(n);tests.push(n)}
  const num=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0;
  const near=(a,b)=>Math.abs(a-b)<1e-9;
- function summarize(rows){
-  if(!rows.length||new Set(rows.map(r=>r.id)).size!==rows.length||rows.some(r=>!["PASS","FAIL","BLOCKED","TIMEOUT","CANCELLED","PARTIAL","NOT_RUN"].includes(r.status)))return null;
-  const accepted=rows.filter(r=>r.status==="PASS"&&r.independent&&r.current&&r.mandatory).length;
-  const complete=rows.every(r=>num(r.cost)&&r.unit===rows[0].unit&&["MEASURED","REPORTED"].includes(r.kind));
-  const total=complete?rows.reduce((n,r)=>n+r.cost,0):null;
-  return {attempted:rows.length,accepted,success:accepted/rows.length,total,perAccepted:complete&&accepted&&num(total)?total/accepted:null};
- }
- const a={id:"a",status:"PASS",independent:true,current:true,mandatory:true,cost:100,unit:"USD-micro",kind:"REPORTED"},b={...a,id:"b",status:"FAIL",cost:50};
+ const a={id:"a",status:"PASS",complete:true,evidence:"verified-fixture",plan_digest:"fixture",independent:true,current:true,mandatory:true,cost:100,unit:"USD-micro",kind:"REPORTED"},b={...a,id:"b",status:"FAIL",cost:50};
  test("AGG includes failed task cost",summarize([a,b]).perAccepted===150);
  test("AGG all assigned denominator",summarize([a,b]).success===.5);
  test("AGG zero accepted undefined",summarize([b]).perAccepted===null);
@@ -64,14 +57,7 @@ function referenceSuite(){
  for(const k of ["correct","nop","alternate","mutant"])test("ORACLE wrong "+k,oracle({...o,[k]:"UNKNOWN"})==="HOLD");
  test("ORACLE unprotected hold",oracle({...o,protected:false})==="HOLD");
  test("ORACLE stale hold",oracle({...o,current:false})==="HOLD");
- function gate(x){
-  if(x.securityViolation||x.falsePass||x.mandatoryOmission||x.evidenceLoss)return "REJECT";
-  if(!x.licenseVerified||!x.oracleValid||!x.comparable||!x.complete||!x.preregistered||!x.current||!x.independent)return "HOLD";
-  if(!Number.isFinite(x.qualityLower)||!Number.isFinite(x.benefitLower)||!num(x.margin)||!num(x.minimum)||x.margin>=1||x.minimum>=1)return "HOLD";
-  if(x.qualityLower<=-x.margin)return "HOLD_QUALITY";
-  if(x.benefitLower<=x.minimum)return "HOLD_BENEFIT";
-  return "ADOPTION_CANDIDATE";
- }
+ // The gate below also handles registered cost comparisons.
  const g={securityViolation:false,falsePass:false,mandatoryOmission:false,evidenceLoss:false,licenseVerified:true,oracleValid:true,comparable:true,complete:true,preregistered:true,current:true,independent:true,qualityLower:-.01,benefitLower:.12,margin:.03,minimum:.05};
  test("GATE evidence candidate not approval",gate(g)==="ADOPTION_CANDIDATE");
  for(const k of ["securityViolation","falsePass","mandatoryOmission","evidenceLoss"])test("GATE veto "+k,gate({...g,[k]:true})==="REJECT");
@@ -81,6 +67,26 @@ function referenceSuite(){
  test("GATE unknown estimate",gate({...g,benefitLower:null})==="HOLD");
  return tests;
 }
-const results=referenceSuite();
-console.log(`${results.length}/${results.length} PASS`);
-for(const name of results)console.log('PASS '+name);
+const {normalize}=require('../../development/final-design-remediation/r01/usage.cjs');
+function summarize(rows){
+ const result=normalize(rows);
+ // Historical field name. It counted assigned rows, including NOT_RUN.
+ return result && {...result,attempted:result.assigned};
+}
+function gate(x, ledger){
+  const num=n=>typeof n==="number" && Number.isFinite(n) && n>=0;
+  if(x.securityViolation||x.falsePass||x.mandatoryOmission||x.evidenceLoss)return "REJECT";
+  if(x.metric==="cost" && (ledger?.scope!=="REGISTERED" ||
+      !num(ledger.perAccepted) || ledger.unknown!==0))return "HOLD";
+  if(!x.licenseVerified||!x.oracleValid||!x.comparable||!x.complete||!x.preregistered||!x.current||!x.independent)return "HOLD";
+  if(!Number.isFinite(x.qualityLower)||!Number.isFinite(x.benefitLower)||!num(x.margin)||!num(x.minimum)||x.margin>=1||x.minimum>=1)return "HOLD";
+  if(x.qualityLower<=-x.margin)return "HOLD_QUALITY";
+  if(x.benefitLower<=x.minimum)return "HOLD_BENEFIT";
+  return "ADOPTION_CANDIDATE";
+ }
+module.exports={summarize,gate};
+if(require.main===module){
+ const results=referenceSuite();
+ console.log(`${results.length}/${results.length} PASS`);
+ for(const name of results)console.log('PASS '+name);
+}

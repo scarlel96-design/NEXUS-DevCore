@@ -3,6 +3,7 @@
 - 버전: 0.1.0
 - 기준일: 2026-12-14
 - 상태: DRAFT / 승인 대기
+- [정정 후보 R01](../development/final-design-remediation/r01/APPROVAL-LIFECYCLE-CONTRACT.md): 일회 승인 소비는 잠금 획득 후 신뢰 시간과 현재 범위를 확인하고 조건부 갱신과 감사 기록을 함께 커밋한다. 복원본은 격리 상태에서 전부 무효화한다.
 - 기준 commit: 82926c9840ed9df14e4e4fec599015d03d373a91
 - 선행: [SRS](../requirements/DESIGN-002-SRS.md), [SAD](DESIGN-003-SAD.md), [Data Architecture](DESIGN-004-DATA-ARCHITECTURE.md), [Context & Intelligence](DESIGN-005-CONTEXT-INTELLIGENCE.md), [Memory & Handoff](DESIGN-006-MEMORY-HANDOFF.md), [Quality & Workflow](DESIGN-007-QUALITY-WORKFLOW.md).
 - 범위: SEC-001~014, SYS-004, RUN/API/MEM/VER/EXT/REL 관련 요구사항. IF-03/11 상세화. [합성 참조 시험](design-008-reference/README.md).

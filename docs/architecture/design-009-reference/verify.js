@@ -16,12 +16,7 @@ function referenceSuite(){
  test("LEDGER impossible cached subset",tokens({...m,cached:101})===null);
  test("LEDGER impossible reasoning subset",tokens({...m,reasoning:31})===null);
  test("LEDGER invalid numeric",tokens({...m,output:-1})===null);
- function cost(rows,unit){
-  if(!rows.length||new Set(rows.map(r=>r.id)).size!==rows.length||rows.some(r=>r.unit!==unit||!valid(r.cost)||!["MEASURED","REPORTED"].includes(r.measurement)||!["PASS","FAIL","BLOCKED","TIMEOUT","PARTIAL"].includes(r.status)))return null;
-  const total=rows.reduce((n,r)=>n+r.cost,0),accepted=rows.filter(r=>r.status==="PASS").length;
-  return valid(total)&&accepted?total/accepted:null;
- }
- const rows=[{id:"a",unit:"USD-micro",cost:100,measurement:"REPORTED",status:"PASS"},{id:"b",unit:"USD-micro",cost:60,measurement:"REPORTED",status:"FAIL"}];
+ const rows=[{id:"a",unit:"USD-micro",cost:100,measurement:"REPORTED",status:"PASS",complete:true,evidence:"verified-fixture",plan_digest:"fixture",independent:true,current:true,mandatory:true},{id:"b",unit:"USD-micro",cost:60,measurement:"REPORTED",status:"FAIL"}];
  test("LEDGER failed attempt included",cost(rows,"USD-micro")===160);
  test("LEDGER zero accepted undefined",cost([{...rows[0],status:"FAIL"}],"USD-micro")===null);
  test("LEDGER unknown cost not zero",cost([{...rows[0],cost:null}],"USD-micro")===null);
@@ -103,6 +98,13 @@ function referenceSuite(){
  test("LOOP budget stop",loop({...l,budgetRemaining:false})==="STOP_REVIEW");
  return results;
 }
-const results=referenceSuite();
-console.log(`${results.length}/${results.length} PASS`);
-for(const name of results)console.log('PASS '+name);
+const {normalize}=require('../../development/final-design-remediation/r01/usage.cjs');
+function cost(rows,unit){
+ return normalize(rows,unit)?.perAccepted ?? null;
+}
+module.exports={cost};
+if(require.main===module){
+ const results=referenceSuite();
+ console.log(`${results.length}/${results.length} PASS`);
+ for(const name of results)console.log('PASS '+name);
+}
