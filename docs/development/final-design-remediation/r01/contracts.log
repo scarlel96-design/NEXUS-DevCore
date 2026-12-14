@@ -1,0 +1,76 @@
+VER_OK PASS ordered independently "PASS"
+VER_OK PASS optional plus required "PASS"
+VER_NEG PASS equal size replacement "PARTIAL"
+VER_NEG PASS missing "PARTIAL"
+VER_NEG PASS duplicate "BLOCKED"
+VER_NEG PASS zero "NOT_RUN"
+VER_NEG PASS old full pass "STALE"
+VER_NEG PASS plan_id "STALE"
+VER_NEG PASS plan_revision "STALE"
+VER_NEG PASS protected_oracle_digest "STALE"
+VER_NEG PASS input_snapshot_digest "STALE"
+VER_NEG PASS tool_identity "STALE"
+VER_NEG PASS environment_digest "STALE"
+VER_NEG PASS policy_revision "STALE"
+VER_NEG PASS plan_digest "STALE"
+VER_NEG PASS config_digest "STALE"
+VER_NEG PASS minimum "BLOCKED"
+VER_NEG PASS executed "BLOCKED"
+VER_NEG PASS skippedRequired "BLOCKED"
+VER_NEG PASS evidence_id "BLOCKED"
+VER_NEG PASS independent "BLOCKED"
+VER_NEG PASS artifact_digest "BLOCKED"
+VER_NEG PASS complete "BLOCKED"
+VER_NEG PASS case_ids "BLOCKED"
+VER_NEG PASS copied evidence "BLOCKED"
+VER_NEG PASS self PASS "BLOCKED"
+VER_NEG PASS true failure plus optional "FAIL"
+VER_NEG PASS forged minimum and reduced cases "BLOCKED"
+VER_NEG PASS self resealed plan "BLOCKED"
+VER_NEG PASS no pin "BLOCKED"
+VER_NEG PASS stale evidence "STALE"
+CROSS PASS [["PASS",true,100]] [100,100]
+CROSS PASS [["PASS",false,100]] [null,null]
+CROSS PASS [["PASS",true,100],["CANCELLED",true,50]] [150,150]
+COST_OK PASS current PASS 100
+COST_OK PASS approved registered cohort "REGISTERED"
+COST_NEG PASS unverified bare row 0
+COST_NEG PASS verdict current 0
+COST_NEG PASS verdict independent 0
+COST_NEG PASS verdict mandatory 0
+COST_NEG PASS verdict complete 0
+COST_NEG PASS zero accepted null
+COST_NEG PASS stale plan 0
+COST_NEG PASS old attempt not final 0
+COST_OK PASS retry after FAIL 160
+COST_OK PASS retry after CANCELLED 160
+COST_OK PASS retry after TIMEOUT 160
+COST_OK PASS retry after PASS 160
+COST_OK PASS repeated verdict 1
+COST_NEG PASS contradictory verdict null
+COST_OK PASS proved no cost 100
+COST_OK PASS assigned denominator 0.5
+COST_NEG PASS idle unknown null
+COST_NEG PASS missing event null
+COST_NEG PASS partial coverage null
+COST_NEG PASS unknown cost null
+COST_NEG PASS estimate null
+COST_NEG PASS subscription null
+COST_NEG PASS mixed unit null
+COST_NEG PASS mixed route null
+COST_NEG PASS mixed kind null
+COST_OK PASS duplicate delivery 100
+COST_NEG PASS conflicting duplicate null
+COST_NEG PASS same charge new id null
+COST_OK PASS correction 80
+COST_NEG PASS fork null
+COST_NEG PASS orphan correction null
+COST_NEG PASS orphan attempt null
+COST_NEG PASS no plan "EXPLORATORY"
+COST_NEG PASS not approved "EXPLORATORY"
+COST_NEG PASS unregistered "EXPLORATORY"
+COST_NEG PASS overflow null
+COST_NEG PASS gate rejects exploratory "HOLD"
+COST_NEG PASS gate rejects gaps "HOLD"
+COST_OK PASS candidate only "ADOPTION_CANDIDATE"
+COUNTS {"VER_OK":2,"VER_NEG":29,"CROSS":3,"COST_OK":12,"COST_NEG":29}

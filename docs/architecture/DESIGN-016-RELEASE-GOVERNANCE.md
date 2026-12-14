@@ -3,6 +3,7 @@
 - 버전: 0.1.0
 - 기준일: 2026-12-14
 - 상태: DRAFT / 승인 대기
+- [정정 후보 R01](../development/final-design-remediation/r01/APPROVAL-LIFECYCLE-CONTRACT.md): 승인 종류는 operation에, 범위와 배포물은 target_digest에 결속한다. 합성 approval은 사전 검사다. 실제 작업에는 현재 권한 재확인과 일회 소비가 필요하다.
 - 기준 commit: 47e78af8bf6db97dfa265d3558e96bcb1ac696ae
 - 선행: [Master Design](DESIGN-001-MASTER-DESIGN.md), [SRS](../requirements/DESIGN-002-SRS.md), [Security](DESIGN-008-SECURITY-ARCHITECTURE.md), [Integration](DESIGN-010-INTEGRATION-PROTOCOL.md), [Benchmark](DESIGN-014-BENCHMARK-SPECIFICATION.md), [Roadmap](DESIGN-015-DEVELOPMENT-ROADMAP.md).
 - 범위: REL-001~006, SEC-010/013/014, BEN-001~007, NFR-007, API-005/006/009. 기존 최초 Phase와 M/S/E 등급을 유지한다.

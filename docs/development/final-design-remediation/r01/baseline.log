@@ -1,0 +1,789 @@
+$ python -X utf8 docs/development/final-design-audit/r01/replay.py
+base 8a95f6e2d78fb1ff7d77e865f168fdbc018265e7 checkout 99646c17cc33106f8cacd98f51e1f1d576401d15
+Windows-11-10.0.26300-SP0 AMD64 3.14.7 SQLite 3.50.4 node v24.16.0
+verified UTF-8 inputs (LF) 62
+$ python docs/architecture/design-004-reference/verify.py
+SQLite 3.50.4 checks 23 PASS
+PASS state.sql foreign keys enabled
+PASS state.sql version
+PASS derived.sql foreign keys enabled
+PASS derived.sql version
+PASS cross-workspace snapshot
+PASS cross-workspace artifact
+PASS cross-workspace verdict link
+PASS exit status required
+PASS nonexit code forbidden
+PASS verified memory requires evidence reference
+PASS unknown usage cannot be zero
+PASS transaction rollback
+PASS cannot publish building generation
+PASS cannot retire active generation
+PASS missing same-generation symbol file
+PASS missing same-generation relation endpoint
+PASS active generation scoped FTS
+PASS cache dependency cascade
+PASS integrity_check
+PASS foreign_key_check
+PASS integrity_check
+PASS foreign_key_check
+PASS derived deletion preserves evidence
+state.sql 5066 fe8a4b42202c2acdd08eb882663bed61fa3a14ac 4476bac3357bc257ad5bd5ec484999a7ef290860b061035dfb5062cc6e4058b1
+derived.sql 2988 1ed473b711a3d237edb77e4cced6a2e8aff17081 8b187b86615a8c2d7bc3d163a8712f089af617dd77814e127521c1f8f379b40f
+verify.py 4527 2a9aa7b02170e6b56590b9365faeba6cd1ea829d 8a9cbce75c868abc96598cf95ad1e94aab8648088c0ae7f33510a1e41f8a790c
+stderr: (empty)
+EXIT 0 PASS_LINES 23 CONSISTENT True
+$ node docs/architecture/design-005-reference/verify.js
+29/29 PASS
+PASS BACS required first
+PASS BACS exact budget
+PASS BACS mandatory overflow
+PASS BACS mandatory stale
+PASS BACS mandatory denied
+PASS BACS mandatory unknown cost
+PASS BACS optional denied excluded
+PASS BACS optional stale excluded
+PASS BACS optional unknown excluded
+PASS BACS deterministic tie
+PASS BACS duplicate IDs rejected
+PASS BACS negative budget rejected
+PASS BACS framing overflow
+PASS NALC redundant routine only
+PASS NALC repeated errors kept
+PASS NALC exit failure preserved
+PASS NALC unsupported format fallback
+PASS NALC no raw reference fallback
+PASS NALC unknown classification fallback
+PASS NALC stream boundary retained
+PASS NALC unapproved repeat retained
+PASS NALC no noncontiguous dedup
+PASS NALC empty failure remains failure
+PASS Delta transitive closure cycle
+PASS Delta add and delete
+PASS Delta unchanged
+PASS Delta unknown dependencies
+PASS Delta environment change
+PASS Delta old dependency invalidation on delete
+stderr: (empty)
+EXIT 0 PASS_LINES 29 CONSISTENT True
+$ node docs/architecture/design-006-reference/verify.js
+41/41 PASS
+PASS EBPM verified view
+PASS EBPM assertion advisory
+PASS EBPM hypothesis advisory
+PASS EBPM missing evidence
+PASS EBPM evidence not validated
+PASS EBPM cross-project denied
+PASS EBPM disclosure denied
+PASS EBPM quarantined excluded
+PASS EBPM superseded excluded
+PASS EBPM deleted tombstone excluded
+PASS EBPM expired excluded
+PASS GAMV different workspace stale
+PASS GAMV code change stale
+PASS GAMV environment change stale
+PASS GAMV policy change stale
+PASS GAMV missing input unknown
+PASS GAMV incomplete manifest unknown
+PASS GAMV unrelated input may change
+PASS FAER exact experience remains advisory
+PASS FAER environment mismatch advisory
+PASS FAER different error unrelated
+PASS FAER other project excluded
+PASS PAHP valid import never grants authority
+PASS PAHP completed claim never PASS
+PASS PAHP explicit authorization rejected
+PASS PAHP unknown grant field rejected
+PASS PAHP incompatible version rejected
+PASS PAHP cross project denied
+PASS PAHP cross workspace denied
+PASS PAHP stale snapshot
+PASS PAHP replay duplicate
+PASS PAHP missing mandatory constraint
+PASS PAHP unresolved constraint
+PASS PAHP unknown evidence
+PASS PAHP duplicate references rejected
+PASS PAHP nested instruction object rejected
+PASS PAHP denied disclosure
+PASS Recovery uncommitted changes ignored
+PASS Recovery started run interrupted
+PASS Recovery never auto replays
+PASS Recovery empty log unknown
+stderr: (empty)
+EXIT 0 PASS_LINES 41 CONSISTENT True
+$ node docs/architecture/design-007-reference/verify.js
+61/61 PASS
+PASS DTOE deterministic order
+PASS DTOE cycle rejected
+PASS DTOE self-cycle rejected
+PASS DTOE missing dependency
+PASS DTOE duplicate task
+PASS AVE quick permitted
+PASS AVE policy floor
+PASS AVE critical escalation
+PASS AVE uncertainty escalation
+PASS AVE release floor
+PASS AVE invalid policy blocked
+PASS VER all mandatory passed
+PASS VER no results not run
+PASS VER missing mandatory partial
+PASS VER current failure
+PASS VER timeout blocked
+PASS VER stale input
+PASS VER stale policy
+PASS VER wrong plan
+PASS VER self report blocked
+PASS VER missing artifact blocked
+PASS VER incomplete evidence blocked
+PASS VER zero tests blocked
+PASS VER required skipped blocked
+PASS VER contradictory failures blocked
+PASS VER nonzero exit cannot pass
+PASS VER modified verifier blocked
+PASS VER empty plan blocked
+PASS VER duplicate evidence blocked
+PASS VER unauthorized scope blocked
+PASS VER stale failure not current failure
+PASS EAVC match candidate only
+PASS EAVC changed scope
+PASS EAVC changed inputs
+PASS EAVC changed tool
+PASS EAVC changed env
+PASS EAVC changed policy
+PASS EAVC changed plan
+PASS EAVC changed oracle
+PASS EAVC unknown dependency
+PASS EAVC artifact unavailable
+PASS EAVC untrusted evidence
+PASS WRK simple task completion
+PASS WRK partial not completed
+PASS WRK stale verdict blocked
+PASS WRK review gate
+PASS WRK merge not confirmed
+PASS WRK stale revision denied
+PASS WRK scope violation blocked
+PASS WRK unmet dependency blocked
+PASS WRK direct running to completed blocked
+PASS Lease matching submission candidate
+PASS Lease stale epoch denied
+PASS Lease expiry denied
+PASS Lease other worker denied
+PASS Lease other workspace denied
+PASS SCPE combined verified candidate
+PASS SCPE clean text merge semantic failure
+PASS SCPE target changed stale
+PASS SCPE tested tree mismatch stale
+PASS SCPE no approval denied
+stderr: (empty)
+EXIT 0 PASS_LINES 61 CONSISTENT True
+$ node docs/architecture/design-008-reference/verify.js
+62/62 PASS
+PASS CAP valid candidate
+PASS CAP missing authenticated
+PASS CAP missing policyKnown
+PASS CAP missing auditReady
+PASS CAP missing hostAllows
+PASS CAP missing osAllows
+PASS CAP missing policyAllows
+PASS CAP missing scopeAllows
+PASS CAP explicit deny
+PASS CAP other workspace
+PASS CAP missing enforcement dimension
+PASS CAP missing approval
+PASS CAP approval mismatch subject
+PASS CAP approval mismatch project
+PASS CAP approval mismatch workspace
+PASS CAP approval mismatch operation
+PASS CAP approval mismatch targetDigest
+PASS CAP approval mismatch policyDigest
+PASS CAP expired
+PASS CAP not yet valid
+PASS CAP revoked
+PASS CAP consumed
+PASS CAP restored generation rejected
+PASS CAP untrusted approval
+PASS CAP preapproved read
+PASS DATA approved project disclosure
+PASS DATA secret denied
+PASS DATA unknown denied
+PASS DATA confidential explicit approval required
+PASS DATA confidential protected channel required
+PASS DATA external approval required
+PASS DATA unknown recipient
+PASS DATA detected secret
+PASS DATA redaction failure
+PASS DATA read-only host still disclosure
+PASS DATA classification incomplete
+PASS DATA stale policy
+PASS MCP registered read candidate
+PASS MCP schema drift denied
+PASS MCP description drift denied
+PASS MCP write denied
+PASS MCP unbound connection denied
+PASS MCP other workspace denied
+PASS MCP invalid arguments denied
+PASS EVIDENCE candidate
+PASS EVIDENCE missing protectedOracle
+PASS EVIDENCE missing independentExecution
+PASS EVIDENCE missing authorizedWriter
+PASS EVIDENCE missing artifactAvailable
+PASS EVIDENCE missing currentInputs
+PASS EVIDENCE missing currentPolicy
+PASS UPDATE stage only
+PASS UPDATE missing trustedSource
+PASS UPDATE missing signatureValid
+PASS UPDATE missing digestMatches
+PASS UPDATE missing compatible
+PASS UPDATE missing backupReady
+PASS UPDATE missing authorized
+PASS UPDATE missing freshMetadata
+PASS UPDATE missing dependenciesApproved
+PASS UPDATE unauthorized downgrade
+PASS UPDATE approved recovery stage
+stderr: (empty)
+EXIT 0 PASS_LINES 62 CONSISTENT True
+$ node docs/architecture/design-009-reference/verify.js
+61/61 PASS
+PASS LEDGER subset metrics not double counted
+PASS LEDGER unknown contract
+PASS LEDGER missing input unknown
+PASS LEDGER valid zero
+PASS LEDGER impossible cached subset
+PASS LEDGER impossible reasoning subset
+PASS LEDGER invalid numeric
+PASS LEDGER failed attempt included
+PASS LEDGER zero accepted undefined
+PASS LEDGER unknown cost not zero
+PASS LEDGER mixed units rejected
+PASS LEDGER duplicate task rejected
+PASS LEDGER estimates not billed
+PASS AOP benefit candidate
+PASS AOP hard veto securityViolation
+PASS AOP hard veto mandatoryFailure
+PASS AOP hard veto qualityRegression
+PASS AOP missing comparable
+PASS AOP missing current
+PASS AOP missing qualityEstablished
+PASS AOP missing metricsComplete
+PASS AOP missing approved
+PASS AOP insufficient net benefit
+PASS AOP negative benefit
+PASS AOP invalid estimate
+PASS AMRE eligible candidate
+PASS AMRE deterministic first
+PASS AMRE missing hostSupportsSwitch
+PASS AMRE missing officialInterface
+PASS AMRE missing usageObservable
+PASS AMRE missing budgetKnown
+PASS AMRE missing profileCurrent
+PASS AMRE missing approved
+PASS AMRE paid API not approved
+PASS AMRE paid API separately approved
+PASS AMRE disclosure denied
+PASS AMRE high risk insufficient model
+PASS VGMC bounded escalation candidate
+PASS VGMC verified success stops
+PASS VGMC stale pass revalidate
+PASS VGMC self report revalidate
+PASS VGMC environment failure not model failure
+PASS VGMC permission failure blocked
+PASS VGMC limit budget
+PASS VGMC limit retryRemaining
+PASS VGMC limit authorized
+PASS VGMC limit strongerAllowed
+PASS ARG/APC tightest bound
+PASS ARG/APC no memory
+PASS ARG/APC unknown cap
+PASS ARG/APC enforcement absent
+PASS ARG/APC no isolation
+PASS ARG/APC no parallel approval
+PASS ARG/APC benefit unknown single
+PASS ARG/APC semantic conflict unknown single
+PASS ARG/APC no ready work
+PASS LOOP repeat without progress review
+PASS LOOP changed input continue
+PASS LOOP new evidence continue
+PASS LOOP unknown signature
+PASS LOOP budget stop
+stderr: (empty)
+EXIT 0 PASS_LINES 61 CONSISTENT True
+$ node docs/architecture/design-010-reference/verify.js
+58/58 PASS
+PASS CAP tested current feature
+PASS CAP missing official
+PASS CAP missing versionKnown
+PASS CAP missing evidenceCurrent
+PASS CAP missing tested
+PASS CAP official unsupported
+PASS CAP policy restricted
+PASS CAP missing prerequisite
+PASS WIRE preferred common version
+PASS WIRE older supported version
+PASS WIRE no common version
+PASS ACD permitted tool
+PASS ACD denied tool hidden
+PASS ACD unknown feature hidden
+PASS ACD future phase hidden
+PASS ACD write tool hidden
+PASS ACD experimental disabled
+PASS ACD stale binding hidden
+PASS MCP authorized query candidate
+PASS MCP missing bound
+PASS MCP missing allowed
+PASS MCP missing disclosure
+PASS MCP missing current
+PASS MCP missing readOnly
+PASS MCP missing registered
+PASS MCP cross workspace denied
+PASS MCP invalid arguments
+PASS MCP version mismatch
+PASS RIM approved install stage only
+PASS RIM missing approved
+PASS RIM missing scopeAllowed
+PASS RIM missing official
+PASS RIM missing backupReady
+PASS RIM missing safeWrite
+PASS RIM missing auditReady
+PASS RIM concurrent edit stale
+PASS RIM changed plan stale
+PASS RIM existing user entry conflict
+PASS RIM idempotent own entry
+PASS REMOVE owned unchanged only
+PASS REMOVE unrelated edit not overwritten
+PASS REMOVE user edited own entry conflict
+PASS REMOVE no ownership conflict
+PASS REMOVE different key conflict
+PASS REMOVE already absent no change
+PASS REMOVE previous entry restoration candidate
+PASS REMOVE approval absent blocked
+PASS RECOVER expected applied state
+PASS RECOVER not applied
+PASS RECOVER intervening edit preserved
+PASS RECOVER invalid backup conflict
+PASS RECOVER verified no rollback
+PASS RECOVER untrusted journal blocked
+PASS CLI failed child exit retained
+PASS CLI failed view never reexecutes
+PASS CLI failed view separate
+PASS CLI timeout no fabricated exit
+PASS CLI not started distinct
+stderr: (empty)
+EXIT 0 PASS_LINES 58 CONSISTENT True
+$ node docs/architecture/design-011-reference/verify.js
+74/74 PASS
+PASS MANIFEST valid shape
+PASS MANIFEST invalid schema_version
+PASS MANIFEST invalid plugin_id
+PASS MANIFEST invalid version
+PASS MANIFEST invalid runtime
+PASS MANIFEST invalid api_versions
+PASS MANIFEST invalid requested_capabilities
+PASS MANIFEST invalid package_digest
+PASS MANIFEST duplicate capability
+PASS MANIFEST unknown field
+PASS MANIFEST invalid limit
+PASS MANIFEST unknown limit field
+PASS ADMIT eligible staging only
+PASS ADMIT missing sourceTrusted
+PASS ADMIT missing digestVerified
+PASS ADMIT missing licenseReviewed
+PASS ADMIT missing dependenciesPinned
+PASS ADMIT missing dependencyGraphValid
+PASS ADMIT missing packageSafe
+PASS ADMIT missing approved
+PASS ADMIT missing platformSupported
+PASS ADMIT missing apiTested
+PASS ADMIT missing policyCurrent
+PASS ADMIT missing runtimeAllowed
+PASS ADMIT missing isolationVerified
+PASS ADMIT missing limitsEnforced
+PASS ADMIT incompatible API
+PASS CALL approved capability candidate
+PASS CALL missing bound
+PASS CALL missing active
+PASS CALL missing current
+PASS CALL missing scopeAllowed
+PASS CALL missing targetAllowed
+PASS CALL missing disclosureAllowed
+PASS CALL missing isolationCurrent
+PASS CALL missing budgetRemaining
+PASS CALL manifest request not grant
+PASS CALL unrequested grant denied
+PASS CALL policy deny
+PASS CALL binding mismatch plugin
+PASS CALL binding mismatch workspace
+PASS CALL binding mismatch digest
+PASS CALL binding mismatch epoch
+PASS CALL invalid argument
+PASS DEPS acyclic pinned graph
+PASS DEPS missing node
+PASS DEPS cycle
+PASS DEPS self cycle
+PASS FAULT normal result candidate
+PASS FAULT permission violation quarantine
+PASS FAULT invalid output quarantine
+PASS FAULT stop timeout
+PASS FAULT stop crash
+PASS FAULT stop resourceExceeded
+PASS UPDATE stage disabled
+PASS UPDATE missing approved
+PASS UPDATE missing identityValid
+PASS UPDATE missing packageVerified
+PASS UPDATE missing backupReady
+PASS UPDATE missing compatible
+PASS UPDATE missing policyCurrent
+PASS UPDATE missing revisionCurrent
+PASS UPDATE downgrade blocked
+PASS UPDATE recovery stage only
+PASS UPDATE expanded permission review
+PASS UPDATE approved expansion still disabled
+PASS ACTIVATE candidate only
+PASS ACTIVATE missing staged
+PASS ACTIVATE missing packageCurrent
+PASS ACTIVATE missing testsPassed
+PASS ACTIVATE missing grantsRebound
+PASS ACTIVATE missing approved
+PASS ACTIVATE missing policyCurrent
+PASS ACTIVATE missing dependenciesCurrent
+stderr: (empty)
+EXIT 0 PASS_LINES 74 CONSISTENT True
+$ node docs/architecture/design-012-reference/verify.js
+61/61 PASS
+PASS UX measured zero distinct
+PASS UX unknown not zero
+PASS UX missing reported value unknown
+PASS UX estimate labeled
+PASS UX invalid measurement
+PASS UX verified scoped pass
+PASS UX self report not pass
+PASS UX stale pass not current
+PASS UX denied result hidden
+PASS UX missing evidence not pass
+PASS UX unknown verdict
+PASS UX explicit PARTIAL
+PASS UX explicit FAIL
+PASS UX explicit BLOCKED
+PASS UX explicit NOT_RUN
+PASS UX explicit STALE
+PASS SETUP approved plan candidate
+PASS SETUP cancellation no change
+PASS SETUP missing scopeAllowed
+PASS SETUP missing planPresent
+PASS SETUP missing approved
+PASS SETUP missing backupReady
+PASS SETUP stale plan
+PASS SETUP concurrent change
+PASS PIXEL identical images
+PASS PIXEL single pixel detected
+PASS PIXEL ratio denominator
+PASS PIXEL dimension mismatch
+PASS PIXEL truncated data
+PASS VISUAL scoped candidate only
+PASS VISUAL identical image disabled action fails
+PASS VISUAL identical image accessibility fails
+PASS VISUAL overflow fails
+PASS VISUAL unknown intent not pass
+PASS VISUAL pixel only partial
+PASS VISUAL empty results not run
+PASS VISUAL empty plan blocked
+PASS VISUAL duplicate check blocked
+PASS VISUAL missing authorized
+PASS VISUAL missing protectedBaseline
+PASS VISUAL missing planTrusted
+PASS VISUAL missing captureAvailable
+PASS VISUAL environment mismatch stale
+PASS VISUAL changed candidate stale
+PASS VISUAL required blocked
+PASS VISUAL required stale
+PASS BASELINE reviewed update candidate
+PASS BASELINE missing authorized
+PASS BASELINE missing independentReview
+PASS BASELINE missing provenance
+PASS BASELINE missing candidateCurrent
+PASS BASELINE missing scopeAllowed
+PASS BASELINE missing backupReady
+PASS BASELINE revision conflict
+PASS CAPTURE authorized local candidate
+PASS CAPTURE external not approved
+PASS CAPTURE approved external candidate
+PASS CAPTURE missing allowed
+PASS CAPTURE missing classified
+PASS CAPTURE missing redactionComplete
+PASS CAPTURE missing recipientKnown
+stderr: (empty)
+EXIT 0 PASS_LINES 61 CONSISTENT True
+$ node docs/architecture/design-013-reference/verify.js
+62/62 PASS
+PASS ADMIT available budget
+PASS ADMIT exact remaining budget
+PASS ADMIT unauthorized denied
+PASS ADMIT cancelled
+PASS ADMIT mandatory enforcement absent
+PASS ADMIT expired deadline
+PASS ADMIT oversized request
+PASS ADMIT temporarily reserved memory wait
+PASS ADMIT worker full wait
+PASS ADMIT queue full no unbounded wait
+PASS ADMIT invalid negative
+PASS ADMIT invalid existing reservations
+PASS ADMIT unsafe integer
+PASS EVICT oldest eligible first
+PASS EVICT deterministic tie
+PASS EVICT no need no deletion
+PASS EVICT protects STATE
+PASS EVICT protects EVIDENCE
+PASS EVICT protects APPROVAL
+PASS EVICT protects MEMORY
+PASS EVICT protects BACKUP
+PASS EVICT protects AUDIT
+PASS EVICT protects pinned
+PASS EVICT protects active
+PASS EVICT protects leased
+PASS EVICT rejects missing rebuildable
+PASS EVICT rejects missing owned
+PASS EVICT rejects missing eligible
+PASS EVICT insufficient explicit
+PASS EVICT duplicate IDs invalid
+PASS EVICT invalid size
+PASS PUBLISH complete generation candidate
+PASS PUBLISH cancelled
+PASS PUBLISH stale source
+PASS PUBLISH stale analyzer
+PASS PUBLISH missing complete
+PASS PUBLISH missing integrity
+PASS PUBLISH missing dependenciesKnown
+PASS PUBLISH protected disk reserve
+PASS PUBLISH invalid disk observation
+PASS PUBLISH stale policy denied
+PASS STREAM exact output boundary
+PASS STREAM limited output explicit
+PASS STREAM retained byte cap
+PASS STREAM omitted byte count
+PASS STREAM zero cap explicit
+PASS STREAM invalid size
+PASS METRIC p95 nearest rank
+PASS METRIC p99 nearest rank
+PASS METRIC empty unknown
+PASS METRIC missing value not zero
+PASS METRIC invalid quantile
+PASS GATE measured candidate only
+PASS GATE hard veto securityViolation
+PASS GATE hard veto mandatoryOmission
+PASS GATE hard veto evidenceLost
+PASS GATE missing comparable
+PASS GATE missing complete
+PASS GATE missing qualityEstablished
+PASS GATE missing resourceMeasured
+PASS GATE slow candidate review
+PASS GATE missing metric hold
+stderr: (empty)
+EXIT 0 PASS_LINES 62 CONSISTENT True
+$ node docs/architecture/design-014-reference/verify.js
+56/56 PASS
+PASS AGG includes failed task cost
+PASS AGG all assigned denominator
+PASS AGG zero accepted undefined
+PASS AGG unknown cost not zero
+PASS AGG estimated cost separated
+PASS AGG mixed units rejected
+PASS AGG duplicate IDs invalid
+PASS AGG self report not accepted
+PASS AGG stale pass not accepted
+PASS AGG mandatory missing not accepted
+PASS AGG BLOCKED retained
+PASS AGG TIMEOUT retained
+PASS AGG CANCELLED retained
+PASS AGG PARTIAL retained
+PASS AGG NOT_RUN retained
+PASS METRIC positive saving
+PASS METRIC negative saving
+PASS METRIC zero denominator
+PASS METRIC unknown numerator
+PASS FACTOR output main effect
+PASS FACTOR search main effect
+PASS FACTOR interaction
+PASS FACTOR combined effect
+PASS FACTOR missing cell rejected
+PASS FACTOR antagonism
+PASS PAIR difference
+PASS PAIR discordance
+PASS PAIR both directions
+PASS PAIR missing pair rejected
+PASS PAIR duplicate independent unit rejected
+PASS POWER 5 pp approximate
+PASS POWER 3 pp approximate
+PASS POWER 2 pp approximate
+PASS POWER invalid margin
+PASS ORACLE discrimination candidate
+PASS ORACLE wrong correct
+PASS ORACLE wrong nop
+PASS ORACLE wrong alternate
+PASS ORACLE wrong mutant
+PASS ORACLE unprotected hold
+PASS ORACLE stale hold
+PASS GATE evidence candidate not approval
+PASS GATE veto securityViolation
+PASS GATE veto falsePass
+PASS GATE veto mandatoryOmission
+PASS GATE veto evidenceLoss
+PASS GATE missing licenseVerified
+PASS GATE missing oracleValid
+PASS GATE missing comparable
+PASS GATE missing complete
+PASS GATE missing preregistered
+PASS GATE missing current
+PASS GATE missing independent
+PASS GATE noninferiority boundary
+PASS GATE benefit boundary
+PASS GATE unknown estimate
+stderr: (empty)
+EXIT 0 PASS_LINES 56 CONSISTENT True
+$ node docs/architecture/design-015-reference/verify.js
+{
+  "requirements": 131,
+  "packages": 42,
+  "order": [
+    "P0-01",
+    "P0-02",
+    "P0-03",
+    "P0-04",
+    "P0-05",
+    "P0-06",
+    "P0-08",
+    "P0-07",
+    "P0-09",
+    "P1-01",
+    "P1-02",
+    "P1-03",
+    "P1-04",
+    "P1-05",
+    "P1-06",
+    "P1-07",
+    "P1-08",
+    "P1-09",
+    "P1-10",
+    "P2-01",
+    "P2-02",
+    "P2-03",
+    "P2-04",
+    "P3-01",
+    "P3-02",
+    "P3-03",
+    "P3-04",
+    "P4-01",
+    "P4-02",
+    "P4-03",
+    "P4-04",
+    "P5-01",
+    "P5-02",
+    "P5-03",
+    "P5-04",
+    "P5-05",
+    "P6-01",
+    "P6-02",
+    "P6-04",
+    "P6-03",
+    "P7-01",
+    "P7-02"
+  ],
+  "gates": 8
+}
+stderr: (empty)
+structure True
+EXIT 0 PASS_LINES 0 CONSISTENT True
+$ node docs/architecture/design-016-reference/verify.js
+55/55 PASS
+PASS GATE complete candidate
+PASS GATE veto
+PASS GATE failedMandatory
+PASS GATE missing current
+PASS GATE missing independent
+PASS GATE missing scopeMatches
+PASS GATE missing prerequisitesPassed
+PASS GATE missing mandatoryComplete
+PASS GATE missing evidenceAvailable
+PASS GATE missing optionalDispositionRecorded
+PASS AUTH matching scoped approval
+PASS AUTH binding kind
+PASS AUTH binding subject
+PASS AUTH binding scope
+PASS AUTH binding target
+PASS AUTH binding policy
+PASS AUTH binding epoch
+PASS AUTH no approval
+PASS AUTH expired
+PASS AUTH future
+PASS AUTH revoked
+PASS AUTH consumed
+PASS AUTH untrusted
+PASS MERGE current integrated candidate
+PASS MERGE failed mandatory
+PASS MERGE missing approved
+PASS MERGE missing baseCurrent
+PASS MERGE missing diffCurrent
+PASS MERGE missing scopeAllowed
+PASS MERGE missing combinedVerified
+PASS MERGE missing protectedOracle
+PASS MERGE missing evidenceCurrent
+PASS RELEASE publication candidate only
+PASS RELEASE veto veto
+PASS RELEASE veto mandatoryFailed
+PASS RELEASE missing allGatesVerified
+PASS RELEASE missing releaseApproval
+PASS RELEASE missing artifactBound
+PASS RELEASE missing sourceBound
+PASS RELEASE missing sbom
+PASS RELEASE missing license
+PASS RELEASE missing signature
+PASS RELEASE missing installRecovery
+PASS RELEASE missing claimsVerified
+PASS RELEASE missing independent
+PASS RELEASE missing current
+PASS CLAIM measured scoped
+PASS CLAIM reported labeled
+PASS CLAIM hypothesis not measurement
+PASS CLAIM estimated not verified performance
+PASS CLAIM missing evidence
+PASS CLAIM missing current
+PASS CLAIM missing scopeMatches
+PASS CLAIM missing unitKnown
+PASS CLAIM missing limitationsShown
+stderr: (empty)
+EXIT 0 PASS_LINES 55 CONSISTENT True
+TOTAL_PASS_LINES 643 UNCONFIRMED_SUITES []
+stderr: (empty) exit: 0
+$ node docs/development/final-design-audit/r01/crosscheck.cjs
+D015 reconstructed []
+1 PASS parsed
+2 PASS unique
+3 PASS assignment
+4 PASS order
+5 PASS partitions
+6 PASS mandatory
+7 PASS planned
+8 PASS held
+9 PASS missing
+10 PASS duplicate
+11 PASS phase
+12 PASS unknown edge
+13 PASS cycle
+14 PASS future
+15 PASS mandatory moved
+16 PASS task permission
+17 PASS gate permission
+18 PASS double membership
+D016 reconstructed
+19 PASS SRS unique
+20 PASS trace
+21 PASS tasks
+22 PASS WBS coverage
+23 PASS edges
+24 PASS DAG
+25 PASS gates
+26 PASS tasks planned
+27 PASS 15 prior designs 47e78af8bf6db97dfa265d3558e96bcb1ac696ae
+28 PASS optional predecessor P6-04>P7-01
+reconstructed 28 grade counts 105 19 7
+OBS [["PASS",true,100]] 100 100
+OBS [["PASS",false,100]] 100 null
+OBS [["PASS",true,100],["CANCELLED",true,50]] null 150
+stderr: (empty) exit: 0

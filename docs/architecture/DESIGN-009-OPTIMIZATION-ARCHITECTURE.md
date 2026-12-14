@@ -3,6 +3,7 @@
 - 버전: 0.1.0
 - 기준일: 2026-12-14
 - 상태: DRAFT / 승인 대기
+- [정정 후보 R01](../development/final-design-remediation/r01/COMMON-USAGE-CONTRACT.md): D014와 같은 할당·시도·사용량·독립 판정 원장을 사용한다. 분모는 전체 할당이다. 시작 수와 실제 시도 수는 별도다. 비용은 실패·취소와 재시도까지 포함한다.
 - 기준 commit: 2f7aa3b006ddec96395355f478f887ce84c0e970
 - 선행: [SRS](../requirements/DESIGN-002-SRS.md), [SAD](DESIGN-003-SAD.md), [Data](DESIGN-004-DATA-ARCHITECTURE.md), [Context & Intelligence](DESIGN-005-CONTEXT-INTELLIGENCE.md), [Memory & Handoff](DESIGN-006-MEMORY-HANDOFF.md), [Quality & Workflow](DESIGN-007-QUALITY-WORKFLOW.md), [Security](DESIGN-008-SECURITY-ARCHITECTURE.md).
 - 범위: OPT-001~008 및 RUN/NFR/CTX/BEN/SEC/WRK 제약. IF-12 상세화.
@@ -49,12 +50,12 @@ UsageEvent 후보: event_id, project_id, workspace_id, task_id, attempt_id, requ
 Accepted task는 사전에 정의한 독립 수용 기준을 통과한 작업이다. 동일 평가 단위와 동일 비용 단위에서 다음 지표를 사용한다.
 
 ```text
-cost_per_accepted = total_cost_of_all_attempted_tasks / accepted_tasks
-time_per_accepted = total_task_wall_time / accepted_tasks
-success_rate = accepted_tasks / attempted_tasks
+cost_per_accepted = total_cost_of_all_assignments / accepted_assignments
+time_per_accepted = total_assignment_wall_time / accepted_assignments
+success_rate = accepted_assignments / assigned_tasks
 ```
 
-accepted_tasks가 0이면 비용/시간 비율은 정의하지 않는다. 비용 누락 또는 집계 범위 불일치가 있으면 전체 비용을 확정하지 않는다. 병렬 실행에서는 작업별 시간 합계와 batch makespan, 인간 개입시간을 분리한다. 절감률은 baseline이 양수이고 분모와 계측 범위가 동일한 경우만 계산한다.
+accepted_assignments가 0이면 비용/시간 비율은 정의하지 않는다. 비용 누락 또는 집계 범위 불일치가 있으면 전체 비용을 확정하지 않는다. 병렬 실행에서는 작업별 시간 합계와 batch makespan, 인간 개입시간을 분리한다. 절감률은 baseline이 양수이고 분모와 계측 범위가 동일한 경우만 계산한다.
 
 AOP는 출력 뷰, 검색 수준, context budget, 캐시, 검증 재사용, 자원 및 라우팅의 정책 후보를 관리한다. 각 기술을 독립적으로 최대화하지 않는다. 출력 축약이 재조회 또는 provider prefix cache 무효화를 증가시키는 경우 전체 비용을 평가한다. 각 최적화의 단독 효과와 조합 효과를 구분한다. 절감률을 단순 합산하지 않는다.
 

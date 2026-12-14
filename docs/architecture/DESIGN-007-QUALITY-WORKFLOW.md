@@ -3,6 +3,7 @@
 - 버전: 0.1.0
 - 기준일: 2026-12-14
 - 상태: DRAFT / 승인 대기
+- [정정 후보 R01](../development/final-design-remediation/r01/VERIFICATION-PLAN-CONTRACT.md): 필수 검사와 내부 case의 ID, 하한, 설정은 현재 보호 계획에서 읽는다. 계획 자체의 digest도 독립 기준과 대조한다. 제출 행의 minimum은 하한을 바꾸지 못한다.
 - 기준 commit: 09a44faa6a27229248cd940e9a2f2061ffd602c3
 - 선행: [SRS](../requirements/DESIGN-002-SRS.md), [SAD](DESIGN-003-SAD.md), [Data Architecture](DESIGN-004-DATA-ARCHITECTURE.md), [Context & Intelligence](DESIGN-005-CONTEXT-INTELLIGENCE.md), [Memory & Handoff](DESIGN-006-MEMORY-HANDOFF.md).
 - 범위: WRK-001~008, VER-001~010 및 INT/RUN/SEC/OPT/REL 제약. IF-09/10 상세화.

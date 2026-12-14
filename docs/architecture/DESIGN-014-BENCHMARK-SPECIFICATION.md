@@ -3,6 +3,7 @@
 - 버전: 0.1.0
 - 기준일: 2026-12-14
 - 상태: DRAFT / 승인 대기
+- [정정 후보 R01](../development/final-design-remediation/r01/COMMON-USAGE-CONTRACT.md): D009와 동일한 정규화 및 수용 규칙을 적용한다. 비용 채택 심사에는 등록된 실험과 완전한 비용 범위가 필요하다. 보호 계획의 ID와 증거는 [검증 계약](../development/final-design-remediation/r01/VERIFICATION-PLAN-CONTRACT.md)을 따른다.
 - 기준 commit: 9d7308f696b1e98dc41e7c4abab52f628339ed1a
 - 선행: [SRS](../requirements/DESIGN-002-SRS.md), [Phase 0](../development/PHASE-0-VALIDATION.md), [Evidence Register](../research/EVIDENCE-REGISTER.md), [Optimization](DESIGN-009-OPTIMIZATION-ARCHITECTURE.md), [Performance](DESIGN-013-PERFORMANCE-ARCHITECTURE.md).
 - 범위: BEN-001~007, OPT-001~008, NFR-004/005, VER 및 REL-006. NDEB의 비교 실험과 평가 계약을 정의한다.
