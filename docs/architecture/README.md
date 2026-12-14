@@ -28,6 +28,9 @@
 - [DESIGN-014 실험 계획 및 합성 시험](design-014-reference/README.md)
 - [DESIGN-015 Development Roadmap](DESIGN-015-DEVELOPMENT-ROADMAP.md)
 - [DESIGN-015 WBS 및 구조 검증](design-015-reference/README.md)
+- [DESIGN-016 Release & Governance](DESIGN-016-RELEASE-GOVERNANCE.md)
+- [DESIGN-016 통합 설계 점검](design-016-reference/design-audit.md)
+- [DESIGN-016 합성 출시 판단 시험](design-016-reference/README.md)
 - [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
 
-모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-016 Release & Governance. 실제 개발 및 출시 승인을 부여하지 않는다.
+모든 문서는 검토용 설계 초안이다. DESIGN-001~016 초안 작성 완료. 다음: 통합 설계 검토 및 미결 정리, Phase 0 검증 승인 검토. 실제 개발 및 출시 승인을 부여하지 않는다.
