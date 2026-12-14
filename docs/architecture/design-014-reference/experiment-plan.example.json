@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "experiment_id": "NDEB-EXAMPLE-001",
+  "baseline_commit": null,
+  "arms": [
+    {
+      "id": "A00",
+      "output": false,
+      "search": false
+    },
+    {
+      "id": "A01",
+      "output": true,
+      "search": false
+    },
+    {
+      "id": "A02",
+      "output": false,
+      "search": true
+    },
+    {
+      "id": "A03",
+      "output": true,
+      "search": true
+    }
+  ],
+  "fixed_fields": [
+    "task_revision",
+    "initial_snapshot",
+    "model_version",
+    "host_version",
+    "reasoning_configuration",
+    "tool_permissions",
+    "environment",
+    "budget",
+    "oracle_revision",
+    "policy_revision"
+  ],
+  "primary_quality": {
+    "metric": "accepted_task_rate_difference",
+    "margin_candidate": 0.03,
+    "one_sided_alpha": 0.05
+  },
+  "primary_efficiency": {
+    "metric": "cost_per_accepted_task_relative_reduction",
+    "minimum_candidate": 0.05,
+    "one_sided_alpha": 0.05
+  },
+  "randomized_block_unit": "task_or_repository_cluster",
+  "repetitions_candidate": 3,
+  "pilot": {
+    "tasks_candidate": 24,
+    "hosts_candidate": 2,
+    "arms": 4,
+    "repetitions_candidate": 3,
+    "assigned_runs_candidate": 576
+  },
+  "execution_authorization": "NONE",
+  "paid_api_authorization": "NONE",
+  "actual_runs": 0
+}
