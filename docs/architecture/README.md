@@ -8,6 +8,8 @@
 - [DESIGN-004 SQL 참조 및 합성 시험](design-004-reference/README.md)
 - [DESIGN-005 Context & Intelligence](DESIGN-005-CONTEXT-INTELLIGENCE.md)
 - [DESIGN-005 합성 판단 규칙 시험](design-005-reference/README.md)
+- [DESIGN-006 Memory & Handoff](DESIGN-006-MEMORY-HANDOFF.md)
+- [DESIGN-006 PAHP 참조 및 합성 시험](design-006-reference/README.md)
 - [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
 
-모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-006 Memory & Handoff. 실제 개발 및 출시 승인을 부여하지 않는다.
+모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-007 Quality & Workflow. 실제 개발 및 출시 승인을 부여하지 않는다.

@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "packet_id": "example-handoff-001",
+  "project_id": "example-project",
+  "workspace_id": "example-workspace",
+  "snapshot_digest": "example-snapshot-not-a-real-digest",
+  "task_id": "TASK-014",
+  "reported_state": "PARTIAL",
+  "constraint_refs": [
+    "REQ-042"
+  ],
+  "evidence_refs": [
+    "EVIDENCE-009"
+  ],
+  "pending_steps": [
+    "STEP-003"
+  ],
+  "authorization": "NONE"
+}

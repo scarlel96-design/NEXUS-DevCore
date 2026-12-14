@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAHP 0.1.0 minimal safe handoff envelope",
+  "description": "Design candidate only. Structural validation does not confer authority or prove evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "project_id",
+    "workspace_id",
+    "snapshot_digest",
+    "task_id",
+    "reported_state",
+    "constraint_refs",
+    "evidence_refs",
+    "pending_steps",
+    "authorization"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "packet_id": {
+      "$ref": "#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "#/$defs/id"
+    },
+    "workspace_id": {
+      "$ref": "#/$defs/id"
+    },
+    "snapshot_digest": {
+      "$ref": "#/$defs/id"
+    },
+    "task_id": {
+      "$ref": "#/$defs/id"
+    },
+    "reported_state": {
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "PARTIAL",
+        "BLOCKED",
+        "COMPLETED",
+        "UNKNOWN"
+      ]
+    },
+    "constraint_refs": {
+      "$ref": "#/$defs/refs"
+    },
+    "evidence_refs": {
+      "$ref": "#/$defs/refs"
+    },
+    "pending_steps": {
+      "$ref": "#/$defs/refs"
+    },
+    "authorization": {
+      "const": "NONE"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "refs": {
+      "type": "array",
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    }
+  }
+}
