@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "plugin_id": "example.syntax",
+  "version": "0.1.0",
+  "api_versions": [
+    "0.1"
+  ],
+  "runtime": "process",
+  "requested_capabilities": [
+    "source.read",
+    "analysis.submit"
+  ],
+  "limits": {
+    "memory_bytes": 67108864,
+    "timeout_ms": 5000,
+    "output_bytes": 1048576
+  },
+  "package_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+}
