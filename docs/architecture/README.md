@@ -26,6 +26,8 @@
 - [DESIGN-013 성능 예산 및 합성 시험](design-013-reference/README.md)
 - [DESIGN-014 Benchmark Specification](DESIGN-014-BENCHMARK-SPECIFICATION.md)
 - [DESIGN-014 실험 계획 및 합성 시험](design-014-reference/README.md)
+- [DESIGN-015 Development Roadmap](DESIGN-015-DEVELOPMENT-ROADMAP.md)
+- [DESIGN-015 WBS 및 구조 검증](design-015-reference/README.md)
 - [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
 
-모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-015 Development Roadmap. 실제 개발 및 출시 승인을 부여하지 않는다.
+모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-016 Release & Governance. 실제 개발 및 출시 승인을 부여하지 않는다.
