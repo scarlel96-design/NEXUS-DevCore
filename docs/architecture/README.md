@@ -6,6 +6,8 @@
 - [DESIGN-003 요구사항 추적표](DESIGN-003-TRACEABILITY.md)
 - [DESIGN-004 Data Architecture](DESIGN-004-DATA-ARCHITECTURE.md)
 - [DESIGN-004 SQL 참조 및 합성 시험](design-004-reference/README.md)
+- [DESIGN-005 Context & Intelligence](DESIGN-005-CONTEXT-INTELLIGENCE.md)
+- [DESIGN-005 합성 판단 규칙 시험](design-005-reference/README.md)
 - [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
 
-모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-005 Context & Intelligence. 실제 개발 및 출시 승인을 부여하지 않는다.
+모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-006 Memory & Handoff. 실제 개발 및 출시 승인을 부여하지 않는다.
