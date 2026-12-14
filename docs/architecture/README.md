@@ -1,0 +1,9 @@
+# NEXUS DevCore 아키텍처 문서
+
+- [DESIGN-001 Master Design 요약](DESIGN-001-MASTER-DESIGN.md)
+- [DESIGN-002 SRS](../requirements/DESIGN-002-SRS.md)
+- [DESIGN-003 SAD V0.1](DESIGN-003-SAD.md)
+- [DESIGN-003 요구사항 추적표](DESIGN-003-TRACEABILITY.md)
+- [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
+
+모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-004 Data Architecture. 실제 개발 및 출시 승인을 부여하지 않는다.
