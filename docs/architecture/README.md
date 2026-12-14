@@ -20,6 +20,8 @@
 - [DESIGN-010 연동 참조 및 합성 시험](design-010-reference/README.md)
 - [DESIGN-011 Plugin Architecture](DESIGN-011-PLUGIN-ARCHITECTURE.md)
 - [DESIGN-011 확장 참조 및 합성 시험](design-011-reference/README.md)
+- [DESIGN-012 UI/UX Design](DESIGN-012-UI-UX-DESIGN.md)
+- [DESIGN-012 UI/UX 참조 및 합성 시험](design-012-reference/README.md)
 - [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
 
-모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-012 UI/UX Design. 실제 개발 및 출시 승인을 부여하지 않는다.
+모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-013 Performance Architecture. 실제 개발 및 출시 승인을 부여하지 않는다.
