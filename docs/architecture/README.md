@@ -14,6 +14,8 @@
 - [DESIGN-007 합성 판단 규칙 시험](design-007-reference/README.md)
 - [DESIGN-008 Security Architecture](DESIGN-008-SECURITY-ARCHITECTURE.md)
 - [DESIGN-008 합성 보안 판단 시험](design-008-reference/README.md)
+- [DESIGN-009 Optimization Architecture](DESIGN-009-OPTIMIZATION-ARCHITECTURE.md)
+- [DESIGN-009 합성 최적화 판단 시험](design-009-reference/README.md)
 - [Phase 0 검증 계획](../development/PHASE-0-VALIDATION.md)
 
-모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-009 Optimization Architecture. 실제 개발 및 출시 승인을 부여하지 않는다.
+모든 문서는 검토용 설계 초안이다. 다음 문서: DESIGN-010 Integration Protocol. 실제 개발 및 출시 승인을 부여하지 않는다.
